@@ -1,0 +1,14 @@
+﻿# LangGraph: graph ka engine (nodes aur edges)
+langgraph
+# LangChain core: messages aur prompts ke building blocks
+langchain-core
+# Gemini ko LangChain se jodne wala package
+langchain-google-genai
+# Tavily ka official search client
+tavily-python
+# .env file se keys parhne ke liye
+python-dotenv
+# Schemas aur data validation
+pydantic
+# Tests chalane ke liye
+pytest
