@@ -66,3 +66,18 @@ class GlobalImagePlan(BaseModel):
 
     md_with_placeholders: str
     images: list[ImageSpec] = Field(default_factory=list)
+
+
+class ImageIdea(BaseModel):
+    """LLM ka image idea (placeholder aur filename code khud lagata hai)."""
+
+    # Kis '## ' heading ke foran baad image aaye (heading ka text)
+    after_heading: str
+    alt: str
+    caption: str
+    # AI image tool ke liye English prompt
+    prompt: str
+
+
+class ImageIdeas(BaseModel):
+    images: list[ImageIdea] = Field(default_factory=list)

@@ -22,3 +22,9 @@ def require_keys():
 
 # Abhi 5 sections (free tier ki rate limit ka khayal); baad mein 9 tak badhayenge
 MAX_SECTIONS = 5
+
+# Ek blog mein zyada se zyada images (manual generation ke liye 2)
+MAX_IMAGES = 2
+
+# Generated files yahan jati hain; images outputs/images/ mein
+OUTPUT_DIR = "outputs"

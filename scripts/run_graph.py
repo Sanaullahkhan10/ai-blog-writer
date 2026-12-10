@@ -1,7 +1,7 @@
-﻿# run_graph.py - poora graph chalata hai aur blog outputs folder mein save karta hai
+﻿# run_graph.py - poora graph chalata hai aur outputs folder mein files save karta hai
 import sys
-from pathlib import Path
 
+from blog_agent.artifacts import save_run
 from blog_agent.graph import build_graph
 
 topic = "Latest LangGraph features released this month"
@@ -15,23 +15,20 @@ except Exception as err:
     print("FAIL:", type(err).__name__, str(err)[:200].replace("\n", " "))
     raise SystemExit(1)
 
-text = result["final_md"]
-Path("outputs").mkdir(exist_ok=True)
-Path("outputs/latest_blog.md").write_text(text, encoding="utf-8")
+save_run(result)
 
+text = result["final_md"]
 print("Mode:", result.get("mode"), "| evidence:", len(result.get("evidence", [])))
 print("Sections:", len(result["sections"]), "| Words:", len(text.split()))
 
-# headings sirf code block ke bahar (code ke # comments chhod do)
-in_code = False
-for line in text.splitlines():
-    if line.startswith("```"):
-        in_code = not in_code
-    elif (not in_code) and line.startswith("#"):
-        print(line)
-
-# References section ki lines
-if "## References" in text:
-    print(text.split("## References")[1].strip())
-else:
-    print("No references section")
+# har placeholder kis heading ke baad laga
+specs = result.get("image_specs", [])
+print("Images planned:", len(specs))
+last_heading = ""
+for line in result.get("md_with_placeholders", "").splitlines():
+    if line.startswith("## "):
+        last_heading = line
+    if line.startswith("[[IMAGE_"):
+        print("  ", line, "<- after", last_heading)
+for spec in specs:
+    print("  ", spec.filename, "|", spec.prompt[:90])

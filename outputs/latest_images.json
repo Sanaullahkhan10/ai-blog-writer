@@ -1,0 +1,16 @@
+[
+  {
+    "placeholder": "[[IMAGE_1]]",
+    "filename": "image_1.png",
+    "alt": "Diagram of State, Nodes, and Edges in LangGraph",
+    "caption": "The architecture consists of a shared state, Python function nodes, and connecting edges.",
+    "prompt": "A clean flat diagram on a white background showing a flowchart with three boxes labeled State, Nodes, and Edges, connected by arrows, no logos, no real people."
+  },
+  {
+    "placeholder": "[[IMAGE_2]]",
+    "filename": "image_2.png",
+    "alt": "Diagram of checkpointing and resuming execution",
+    "caption": "Checkpoints automatically save state so agents can safely resume after an interruption.",
+    "prompt": "A clean flat diagram on a white background showing a timeline with a crash point and a checkpoint resume arrow, with short labels, no logos, no real people."
+  }
+]
