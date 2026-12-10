@@ -1,7 +1,0 @@
-pyproject.toml
-src/ai_blog_writer.egg-info/PKG-INFO
-src/ai_blog_writer.egg-info/SOURCES.txt
-src/ai_blog_writer.egg-info/dependency_links.txt
-src/ai_blog_writer.egg-info/top_level.txt
-src/blog_agent/__init__.py
-src/blog_agent/nodes/__init__.py
