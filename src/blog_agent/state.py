@@ -9,6 +9,7 @@ from blog_agent.schemas import EvidenceItem, ImageSpec, Plan
 class State(TypedDict, total=False):
     topic: str
     mode: str
+    route_reason: str
     queries: list[str]
     recency_days: Optional[int]
     evidence: list[EvidenceItem]
