@@ -1,0 +1,16 @@
+[
+  {
+    "placeholder": "[[IMAGE_1]]",
+    "filename": "image_1.png",
+    "alt": "Diagram showing zero-based indexing of a Python list with items at index 0, 1, and 2.",
+    "caption": "Python uses zero-based indexing, meaning the first item in a list is located at index 0.",
+    "prompt": "A clean flat diagram on a white background showing a Python list with elements and their zero-based indices 0, 1, 2, with short labels, no logos, no real people."
+  },
+  {
+    "placeholder": "[[IMAGE_2]]",
+    "filename": "image_2.png",
+    "alt": "Diagram showing how a Python list stores memory addresses pointing to objects.",
+    "caption": "A Python list stores references to memory addresses pointing to objects scattered in memory.",
+    "prompt": "A clean flat diagram on a white background illustrating a list array of memory pointers referencing scattered data objects in computer memory, with short labels, no logos, no real people."
+  }
+]

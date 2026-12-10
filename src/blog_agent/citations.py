@@ -15,14 +15,29 @@ def format_evidence(evidence):
     return "\n".join(lines)
 
 
+def map_prose(text, func):
+    # Fenced code (```) aur inline code (`) ko chhod kar baaki text par func chalata hai
+    fenced_parts = text.split("```")
+    for i in range(len(fenced_parts)):
+        if i % 2 == 0:
+            inline_parts = fenced_parts[i].split("`")
+            for j in range(len(inline_parts)):
+                if j % 2 == 0:
+                    inline_parts[j] = func(inline_parts[j])
+            fenced_parts[i] = "`".join(inline_parts)
+    return "```".join(fenced_parts)
+
+
 def prose_only(text):
-    # ``` se text tukde hota hai: even index = normal text, odd index = code block
-    parts = text.split("```")
-    prose = ""
-    for index in range(len(parts)):
-        if index % 2 == 0:
-            prose = prose + parts[index] + "\n"
-    return prose
+    # Sirf normal text (code ke bina), tukde newline se jude
+    collected = []
+
+    def collect(piece):
+        collected.append(piece)
+        return piece
+
+    map_prose(text, collect)
+    return "\n".join(collected)
 
 
 def find_cited(text, count):
@@ -36,13 +51,13 @@ def find_cited(text, count):
 
 
 def strip_invalid(text, count):
-    # count se bade numbers jaali hain: normal text se hatao, code block ko mat chhedo
-    parts = text.split("```")
-    for index in range(len(parts)):
-        if index % 2 == 0:
-            for number in range(count + 1, count + 21):
-                parts[index] = parts[index].replace("[" + str(number) + "]", "")
-    return "```".join(parts)
+    # count se bade numbers jaali hain: sirf normal text se hatao, code ko mat chhedo
+    def clean(piece):
+        for number in range(count + 1, count + 21):
+            piece = piece.replace("[" + str(number) + "]", "")
+        return piece
+
+    return map_prose(text, clean)
 
 
 def build_references(text, evidence):

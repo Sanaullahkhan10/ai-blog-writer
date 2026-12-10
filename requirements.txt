@@ -12,3 +12,5 @@ python-dotenv
 pydantic
 # Tests chalane ke liye
 pytest
+# Web UI (Phase 8)
+streamlit
