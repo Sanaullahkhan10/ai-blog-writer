@@ -20,4 +20,6 @@ class State(TypedDict, total=False):
     merged_md: str
     md_with_placeholders: str
     image_specs: list[ImageSpec]
+    images_dir: str
+    image_log: list[str]
     final_md: str

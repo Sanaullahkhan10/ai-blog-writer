@@ -27,7 +27,7 @@ def image_planner_node(state: State) -> dict:
         "after_heading must be copied EXACTLY from this list:\n- " + "\n- ".join(headings) + "\n"
         "alt: short description. caption: one sentence.\n"
         "prompt: English prompt for an AI image tool: a clean flat diagram on a white "
-        "background with a few short labels, no logos, no real people.\n"
+        "background using only simple shapes and arrows, with NO text, letters or numbers (AI models misspell text), no logos, no real people.\n"
         "Blog:\n" + merged
     )
     ideas = planner.invoke(prompt).images[:MAX_IMAGES]

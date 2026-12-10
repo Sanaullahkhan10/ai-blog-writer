@@ -9,6 +9,7 @@ NODE_LABELS = {
     "worker": "Writing a section",
     "reducer": "Merging sections and adding references",
     "image_planner": "Planning images",
+    "image_generate": "Generating images (FLUX)",
     "image_finalize": "Embedding images",
 }
 
@@ -23,11 +24,14 @@ def merge_update(state, update):
     return state
 
 
-def run_with_progress(topic):
+def run_with_progress(topic, images_dir=None):
     # Generator: ("progress", node_naam) har step par, aakhir mein ("done", poori_state)
     graph = build_graph()
-    state = {"topic": topic, "sections": []}
     start_input = {"topic": topic, "sections": []}
+    # images_dir: images kis folder mein save hon (UI run folder deta hai)
+    if images_dir is not None:
+        start_input["images_dir"] = str(images_dir)
+    state = dict(start_input)
     for chunk in graph.stream(start_input, config={"max_concurrency": 3}, stream_mode="updates"):
         for node_name in chunk:
             update = chunk[node_name]

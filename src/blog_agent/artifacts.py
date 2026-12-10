@@ -33,6 +33,7 @@ def save_run(result, out_dir=OUTPUT_DIR):
         lines.append("Prompt: " + spec.prompt)
         lines.append("")
     (out / "image_prompts.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "image_log.txt").write_text("\n".join(result.get("image_log", [])), encoding="utf-8")
 
 
 def reembed(out_dir=OUTPUT_DIR):

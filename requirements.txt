@@ -14,3 +14,7 @@ pydantic
 pytest
 # Web UI (Phase 8)
 streamlit
+# Uploaded images ko PNG mein badalne ke liye
+pillow
+# Image API calls (Cloudflare / Pollinations)
+requests

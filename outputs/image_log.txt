@@ -1,0 +1,2 @@
+image_1.png: cloudflare
+image_2.png: cloudflare

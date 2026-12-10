@@ -24,6 +24,7 @@ print("Sections:", len(result["sections"]), "| Words:", len(text.split()))
 # har placeholder kis heading ke baad laga
 specs = result.get("image_specs", [])
 print("Images planned:", len(specs))
+print("Image log:", result.get("image_log"))
 last_heading = ""
 for line in result.get("md_with_placeholders", "").splitlines():
     if line.startswith("## "):

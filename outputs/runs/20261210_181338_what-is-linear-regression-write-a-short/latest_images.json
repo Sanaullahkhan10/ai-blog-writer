@@ -1,0 +1,16 @@
+[
+  {
+    "placeholder": "[[IMAGE_1]]",
+    "filename": "image_1.png",
+    "alt": "Scatter plot showing a line of best fit through data points",
+    "caption": "A scatter plot of house size versus price with a straight line of best fit drawn through the data points.",
+    "prompt": "A clean flat diagram on a white background showing a 2D scatter plot with a straight line of best fit passing through data points, labeled x-axis as independent variable and y-axis as dependent variable, no logos, no real people."
+  },
+  {
+    "placeholder": "[[IMAGE_2]]",
+    "filename": "image_2.png",
+    "alt": "Diagram illustrating residuals as vertical distances between data points and the line",
+    "caption": "Residuals represent the vertical distance between the actual data points and the predicted regression line.",
+    "prompt": "A clean flat diagram on a white background showing a regression line with vertical dashed lines representing residuals between data points and the line, labeled residual and predicted line, no logos, no real people."
+  }
+]

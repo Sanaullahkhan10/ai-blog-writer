@@ -2,15 +2,15 @@
   {
     "placeholder": "[[IMAGE_1]]",
     "filename": "image_1.png",
-    "alt": "Diagram of State, Nodes, and Edges in LangGraph",
-    "caption": "The architecture consists of a shared state, Python function nodes, and connecting edges.",
-    "prompt": "A clean flat diagram on a white background showing a flowchart with three boxes labeled State, Nodes, and Edges, connected by arrows, no logos, no real people."
+    "alt": "Scatter plot with a line of best fit",
+    "caption": "A simple 2D plane showing data points and a straight line that represents the trend.",
+    "prompt": "A clean flat diagram on a white background using only simple shapes and arrows, with NO text, letters or numbers, no logos, no real people, showing a scatter plot of dots and a straight diagonal line passing through them."
   },
   {
     "placeholder": "[[IMAGE_2]]",
     "filename": "image_2.png",
-    "alt": "Diagram of checkpointing and resuming execution",
-    "caption": "Checkpoints automatically save state so agents can safely resume after an interruption.",
-    "prompt": "A clean flat diagram on a white background showing a timeline with a crash point and a checkpoint resume arrow, with short labels, no logos, no real people."
+    "alt": "Vertical dashed lines representing errors between data points and a regression line",
+    "caption": "Vertical residuals measure the distance between actual data points and the predicted line.",
+    "prompt": "A clean flat diagram on a white background using only simple shapes and arrows, with NO text, letters or numbers, no logos, no real people, showing a straight line with vertical dashed lines extending from data points to the line."
   }
 ]

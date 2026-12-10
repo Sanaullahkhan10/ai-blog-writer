@@ -1,0 +1,16 @@
+[
+  {
+    "placeholder": "[[IMAGE_1]]",
+    "filename": "image_1.png",
+    "alt": "Diagram of boosting ensemble technique showing sequential weak learners correcting residuals.",
+    "caption": "Boosting creates a chain of weak learners where each new tree corrects the residual errors of the previous ones.",
+    "prompt": "A clean flat diagram on a white background showing a sequential chain of decision trees, labels for weak learners and residuals, no logos, no real people."
+  },
+  {
+    "placeholder": "[[IMAGE_2]]",
+    "filename": "image_2.png",
+    "alt": "Diagram showing parallelization, missing value handling, and regularization in XGBoost.",
+    "caption": "XGBoost achieves high speed and accuracy through parallelization, automated missing value routing, and built-in regularization.",
+    "prompt": "A clean flat diagram on a white background with three boxes representing parallelization, missing values, and regularization, with short labels, no logos, no real people."
+  }
+]
