@@ -19,3 +19,6 @@ def require_keys():
     for key_name in ["GOOGLE_API_KEY", "TAVILY_API_KEY"]:
         if not os.getenv(key_name):
             raise RuntimeError(key_name + " missing hai, .env check karo")
+
+# Abhi 5 sections (free tier ki rate limit ka khayal); baad mein 9 tak badhayenge
+MAX_SECTIONS = 5
