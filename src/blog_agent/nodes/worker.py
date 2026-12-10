@@ -1,13 +1,13 @@
 ﻿# worker.py - ek task (section) likhta hai
+from blog_agent.citations import format_evidence
 from blog_agent.llm import get_llm
 
 
 def worker_node(payload: dict) -> dict:
-    # payload mein sirf is worker ka task aur plan aata hai (Send API se)
     task = payload["task"]
     plan = payload["plan"]
+    evidence = payload.get("evidence", [])
 
-    # bullets ko ek text block mein jodo
     bullets_text = ""
     for bullet in task.bullets:
         bullets_text = bullets_text + "- " + bullet + "\n"
@@ -22,12 +22,25 @@ def worker_node(payload: dict) -> dict:
         "Target length: about " + str(task.target_words) + " words.\n"
         "Rules: start with the heading '## " + task.title + "'. "
         "Do not write a blog-level introduction or conclusion. "
-        "Do not invent statistics or links.\n"
+        "Do not write a References section.\n"
     )
+
+    if len(evidence) > 0:
+        prompt = prompt + (
+            "Numbered sources:\n" + format_evidence(evidence) + "\n"
+            "Citation rules: for claims about versions, dates, releases, numbers or "
+            "quotes, use ONLY these sources and cite them as [n] right after the claim. "
+            "Never invent a source number, a URL or a statistic. "
+            "If the sources do not cover a point, say it in general terms without a citation.\n"
+        )
+    else:
+        prompt = prompt + (
+            "No sources are provided. Write from general knowledge. "
+            "Do not add citations, links or [n] markers. Do not invent statistics.\n"
+        )
+
     if task.needs_code:
         prompt = prompt + "Include one short Python code block.\n"
 
     reply = get_llm(temperature=0.5).invoke(prompt)
-
-    # (id, text): reducer baad mein id se sahi tarteeb banayega
     return {"sections": [(task.id, str(reply.text))]}

@@ -21,7 +21,7 @@ def fan_out_to_workers(state: State) -> list:
     # Har task ke liye ek alag worker bhejo
     sends = []
     for task in state["plan"].tasks:
-        sends.append(Send("worker", {"task": task, "plan": state["plan"]}))
+        sends.append(Send("worker", {"task": task, "plan": state["plan"], "evidence": state.get("evidence", [])}))
     return sends
 
 
